@@ -1,0 +1,2 @@
+playwright==1.56.0
+pywinauto==0.6.9

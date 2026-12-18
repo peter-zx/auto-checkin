@@ -1,0 +1,88 @@
+[
+  {
+    "id": "teleai",
+    "name": "天翼智汇每日积分",
+    "type": "cdp",
+    "url": "https://agent.teleai.com.cn/teleagent",
+    "steps": [
+      "积分福利社",
+      "立即领取"
+    ],
+    "done": [
+      "今日已领"
+    ],
+    "ready": [
+      "积分福利社"
+    ],
+    "port": 9222,
+    "browser": true,
+    "app": "",
+    "detect": []
+  },
+  {
+    "id": "workbuddy",
+    "name": "WorkBuddy 加油站",
+    "type": "cdp",
+    "port": 9223,
+    "detect": [
+      "%LOCALAPPDATA%\\Programs\\WorkBuddy\\WorkBuddy.exe",
+      "C:\\Program Files\\WorkBuddy\\WorkBuddy.exe",
+      "%LOCALAPPDATA%\\Programs\\WorkBuddy\\versions\\*\\WorkBuddy-app.exe"
+    ],
+    "app": "",
+    "ready": [
+      "~.wb-slot--avatar-top-combo .dot"
+    ],
+    "dismiss": [
+      "~.wb-slot--avatar-top-combo .dot[aria-label=\"Buddy加油站\"]"
+    ],
+    "steps": [
+      "立即领取"
+    ],
+    "absent": [
+      "~.wb-slot--avatar-top-combo .dot[aria-label=\"Buddy加油站\"]"
+    ],
+    "chat": {
+      "input": [
+        "[contenteditable=\"true\"]",
+        "textarea"
+      ],
+      "text": "每天打卡",
+      "submit": "Enter",
+      "new_conversation": "新建任务"
+    }
+  },
+  {
+    "id": "doubao",
+    "name": "豆包工作每日签到",
+    "type": "cdp",
+    "url": "chrome://doubaowork-chat/chat",
+    "port": 9224,
+    "detect": [
+      "%LOCALAPPDATA%\\Programs\\DoubaoWork\\DoubaoWork.exe",
+      "C:\\Program Files\\DoubaoWork\\DoubaoWork.exe"
+    ],
+    "app": "",
+    "launch_args": [
+      "--launch_from=auto_run"
+    ],
+    "ready": [
+      "~[contenteditable=\"true\"]"
+    ],
+    "steps": [
+      "立即签到"
+    ],
+    "absent": [
+      "立即签到"
+    ],
+    "click_method": "dispatch",
+    "chat": {
+      "input": [
+        "[contenteditable=\"true\"]",
+        "textarea"
+      ],
+      "text": "每天打卡",
+      "submit": "Enter"
+    }
+  }
+]
